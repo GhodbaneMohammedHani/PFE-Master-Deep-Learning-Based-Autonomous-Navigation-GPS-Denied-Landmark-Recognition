@@ -1,0 +1,98 @@
+# ==========================================
+# UAV CROSS-VIEW LOCALIZATION FLIGHT PROFILES
+# ==========================================
+
+annaba_oran:
+  description: "Northern Algeria Corridor (Annaba -> Oran)"
+  osm_dir: "dataset_annaba_oran/osm_paired"
+  csv_path: "dataset_annaba_oran/labels.csv"
+  index_file: "osm_triplet_index_algeria.pt"
+  coarse_weights: "models/siamese_algeria.pth"
+  fine_weights: "models/algeria_alignment.pth"
+  waypoints:
+    - [36.90,  7.76]  # Annaba
+    - [35.69, -0.63]  # Oran
+  num_steps: 60
+  ai_check_interval: 5
+  kalman_gain: 0.7
+  tile_size_m: 40000
+  buffer_meters: 20000
+  variance_threshold: 15.0
+  drift_lat: 0.015 
+  drift_lon: 0.015 
+  output_html: "flight_report_annaba_oran.html"
+
+sahara:
+  description: "Deep Desert Flight (Ghardaia -> Adrar)"
+  osm_dir: "dataset_sahara/osm_paired"
+  csv_path: "dataset_sahara/sahara_labels.csv"
+  index_file: "osm_sahara_index.pt"
+  coarse_weights: "models/siamese_sahara.pth"
+  fine_weights: "models/fine_sahara_scratch.pth"
+  waypoints:
+    - [32.49,  3.67]  # Ghardaia
+    - [27.87, -0.29]  # Adrar
+  num_steps: 40
+  ai_check_interval: 5
+  kalman_gain: 0.8
+  tile_size_m: 40000
+  buffer_meters: 20000
+  variance_threshold: 5.0
+  drift_lat: 0    # Drifts North (away from Adrar)
+  drift_lon: -0.010    # Drifts East
+  output_html: "flight_report_sahara.html"
+
+mediterranean:
+  description: "Trans-Mediterranean Coastal Flight (Oran -> Barcelona)"
+  osm_dir: "dataset_med/osm_paired"
+  csv_path: "dataset_med/med_labels.csv"
+  index_file: "osm_med_index.pt"
+  coarse_weights: "models/siamese_med.pth"
+  fine_weights: "models/fine_med.pth"
+  waypoints:
+    - [35.69, -0.63]  # Oran (Algeria)
+    - [35.31, -1.14]  # Ain Temouchent
+    - [35.08, -2.18]  # Ghazaouet
+    - [35.28, -2.93]  # Nador (Morocco)
+    - [35.24, -3.93]  # Al Hoceima
+    - [35.22, -4.38]  # El Jebha
+    - [35.45, -4.90]  # Oued Laou
+    - [35.75, -5.32]  # Fnideq / Tetouan
+    - [35.89, -5.30]  # Ceuta / Strait of Gibraltar
+    - [36.43, -5.15]  # Estepona (Spain)
+    - [36.75, -2.81]  # Almeria
+    - [37.60, -0.98]  # Cartagena
+    - [38.85,  0.10]  # Denia
+    - [39.43, -0.30]  # Valencia
+    - [39.95,  0.05]  # Castellon
+    - [40.70,  0.85]  # Ebro Delta
+    - [41.10,  1.25]  # Tarragona
+    - [41.38,  2.16]  # Barcelona
+  num_steps: 100
+  ai_check_interval: 5
+  kalman_gain: 0.7
+  tile_size_m: 40000
+  buffer_meters: 20000
+  variance_threshold: 15.0
+  drift_lat: -0.015   # Drifts South (towards Africa/Ocean)
+  drift_lon: 0.015    # Drifts East (Out to Sea)
+  output_html: "flight_report_mediterranean.html"
+annaba_oran_night:
+  description: "Northern Algeria Corridor - Night (Annaba -> Oran)"
+  osm_dir: "dataset_annaba_oran_night/osm_paired"
+  csv_path: "dataset_annaba_oran_night/labels.csv"
+  index_file: "osm_triplet_index_annaba_oran_night.pt"
+  coarse_weights: "models/siamese_annaba_oran_night.pth"
+  fine_weights: "models/fine_alignment_night.pth"
+  waypoints:
+    - [36.90,  7.76]  # Annaba
+    - [35.69, -0.63]  # Oran
+  num_steps: 100
+  ai_check_interval: 5
+  kalman_gain: 0.7
+  tile_size_m: 40000
+  buffer_meters: 20000
+  variance_threshold: 8.0
+  drift_lat: 0.015
+  drift_lon: 0.015
+  output_html: "flight_report_annaba_oran_night.html"

@@ -1,0 +1,7 @@
+dataset_med/
+dataset_sahara/
+offline_maps/
+tile_cache/
+dataset_annaba_oran/
+dataset_annaba_oran_night/
+data/*.pbf
