@@ -1,18 +1,34 @@
-# Autonomous Navigation System for Drones
+# PFE Master : Deep Learning Based Autonomous Navigation in GPS Denied Environments Using Landmark Recognition
 
-This project is a research prototype for estimating a drone's position when GPS is unavailable. It simulates a flight, adds inertial measurement unit (IMU) drift, and uses cross-view visual matching between drone photographs and OpenStreetMap (OSM) road images to correct the position estimate.
+This is my Master's end-of-study project in college, carried out in the Department of Computer Science at the University of 8 Mai 1945, Guelma, under the supervision of Bourouaieh Douadi. The original project brief is available in [sujet-pfe-master.pdf](./sujet-pfe-master.pdf).
 
-The project brief is available in [sujet-pfe-master.pdf](./sujet-pfe-master.pdf).
+## Project motivation
 
-## How it works
+Autonomous navigation systems often rely on GPS for localization and guidance. GPS can be weak or unavailable in environments such as urban canyons, tunnels, indoor spaces, and underground areas. The project brief proposes using deep learning and visual landmark recognition to help a robot, vehicle, or drone localize and navigate in those GPS-denied settings.
 
-1. A flight profile in `config.yaml` defines the route waypoints, simulation length, drift, model weights, and precomputed OSM image index.
-2. `sim_demo.py` simulates movement along the route and accumulates noisy IMU measurements to produce a drifting position estimate.
-3. At each configured visual-check interval, the simulator finds a nearby offline drone image. Low-texture images (for example, open water) can skip the visual correction.
-4. A two-stream MobileNetV3-Small model compares the drone image with precomputed OSM image embeddings to find a coarse location match. A six-channel ResNet18 then estimates a fine image offset and refines the position.
-5. A live Matplotlib dashboard shows the true, IMU-only, and corrected paths. After the dashboard is closed, the run saves an HTML map at the output path specified by the profile.
+The research question is how a deep-learning model can support autonomous navigation and localization by detecting and recognizing visual landmarks, with visual information combined with inertial measurements.
 
-This is a software simulation; it does not connect to or control a physical drone.
+## Research objectives in the project brief
+
+- Review research on GPS-denied navigation and landmark-based localization.
+- Design a neural architecture that combines visual and inertial data.
+- Develop a model for automatic landmark detection and tracking.
+- Evaluate the approach using benchmark datasets or simulation.
+- Compare its results with traditional SLAM and visual-odometry methods.
+
+The brief lists deep learning, computer vision, landmark recognition, sensor fusion, SLAM, CNNs, YOLO, and LSTMs as relevant topics. These are research directions and keywords; they are not all implemented in the current demo.
+
+## Current implementation
+
+The code in this repository is a software simulation and cross-view visual-localization prototype, not a flight controller and not a complete implementation of every objective in the brief:
+
+1. A flight profile in `config.yaml` defines route waypoints, simulation length, IMU drift, model weights, and a precomputed OSM image index.
+2. `sim_demo.py` simulates movement along the route and accumulates noisy IMU measurements, illustrating how the position estimate drifts.
+3. At each configured visual-check interval, the simulator selects a nearby offline drone image. Low-texture images (such as open water) can skip the visual correction.
+4. A two-stream MobileNetV3-Small model matches the drone image against precomputed OpenStreetMap (OSM) image embeddings for a coarse location estimate. A six-channel ResNet18 then predicts a fine image offset and refines the estimate.
+5. A live Matplotlib dashboard displays the true, IMU-only, and corrected paths. After the dashboard closes, the run saves an HTML map.
+
+The current runtime demonstrates visual matching with simulated drift; it does not control a physical vehicle or provide a live sensor-fusion, landmark-tracking, or SLAM/visual-odometry comparison system.
 
 ## Flight profiles
 
@@ -25,7 +41,7 @@ The root `config.yaml` provides these mission names:
 | `mediterranean` | Oran to Barcelona |
 | `annaba_oran_night` | Annaba to Oran at night |
 
-## Requirements
+## Requirements and setup
 
 - Python 3
 - PyTorch and Torchvision (install a build suitable for your CPU/GPU)
@@ -44,9 +60,9 @@ If PowerShell prevents virtual-environment activation, use the activation instru
 
 ## Data required to run a mission
 
-The model checkpoints and precomputed index files referenced by `config.yaml` are included in the repository. The drone-image datasets and paired OSM image directories are not: the `dataset_*` directories are excluded by `.gitignore`. A fresh clone therefore needs the dataset files in the locations specified by the selected profile before the simulator can run.
+The model checkpoints and precomputed index files referenced by `config.yaml` are included. The drone-image datasets and paired OSM image directories are not: the `dataset_*` directories are excluded by `.gitignore`. A fresh clone needs the dataset files in the locations specified by the selected profile before the simulator can run.
 
-The simulator searches the profile's dataset directory recursively for images named `drone_<latitude>_<longitude>.jpg` or `.png`. The precomputed index also refers to paired OSM images, so those image paths must be present. The large source `.pbf` map files are not included; they were kept local and excluded from the GitHub push. They are only needed if you are rebuilding map data from those sources.
+The simulator searches the profile's dataset directory recursively for images named `drone_<latitude>_<longitude>.jpg` or `.png`. The precomputed index also refers to paired OSM images, so those image paths must exist. The large source `.pbf` map files are not included; they were kept local and excluded from the GitHub push. They are needed only if you are rebuilding map data from those sources.
 
 ## Run a mission
 
@@ -86,4 +102,12 @@ The interactive dashboard remains open until you close it. The simulator then wr
 - `train/` — model-training scripts
 - `data/` — data-generation and map-processing scripts
 - `test/` — localization experiments and test scripts
-- `sujet-pfe-master.pdf` — end-of-study project brief
+- `sujet-pfe-master.pdf` — Master's end-of-study project brief
+
+## Selected references from the brief
+
+- Cadena et al. (2016), “Past, Present, and Future of Simultaneous Localization and Mapping: Toward the Robust-Perception Age.”
+- Kendall et al. (2015), “PoseNet: A Convolutional Network for Real-Time 6-DOF Camera Relocalization.”
+- Tateno et al. (2017), “CNN-SLAM: Real-Time Dense Monocular SLAM with Learned Depth Prediction.”
+- Mur-Artal and Tardós (2017), “ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras.”
+- Dosovitskiy et al. (2020), “An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.”
